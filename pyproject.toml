@@ -5,13 +5,30 @@ build-backend = "hatchling.build"
 [project]
 name = "transcend-sdk"
 version = "0.1.0"
-description = "TRANSCEND API SDK for Python - AI-powered route optimization"
+description = "Python SDK for TRANSCEND API - AI-powered route optimization"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "Cargoffer", email = "info@cargoffer.com"}
+    {name = "Cargoffer", email = "info@cargoffer.com"},
+    {name = "Jorge Parada", email = "cto@cargoffer.com"},
 ]
-keywords = ["transcend", "route-optimization", "logistics", "fleet", "api", "mcp"]
+keywords = [
+    "transcend",
+    "route-optimization",
+    "route-planning",
+    "logistics",
+    "fleet-management",
+    "api-sdk",
+    "python-sdk",
+    "transportation",
+    "tolls",
+    "weather",
+    "traffic",
+    "navigation",
+    "gps",
+    "mcp",
+    "model-context-protocol",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -20,8 +37,9 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: Transportation :: Routing and Navigation",
 ]
-
 dependencies = [
     "httpx>=0.25.0",
 ]
@@ -29,12 +47,22 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1.0",
+]
+all = [
+    "transcend-sdk[dev]",
 ]
 
 [project.urls]
 Homepage = "https://transcend.cargoffer.com"
-Repository = "https://github.com/cargoffer/transcend"
-Issues = "https://github.com/cargoffer/transcend/issues"
+Repository = "https://github.com/cargoffer/transcend-sdk"
+Issues = "https://github.com/cargoffer/transcend-sdk/issues"
+PyPI = "https://pypi.org/project/transcend-sdk"
 
 [tool.hatch.build.targets.wheel]
-packages = ["transcend_sdk"]
+packages = ["src/transcend_sdk"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
