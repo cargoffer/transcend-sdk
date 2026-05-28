@@ -1,0 +1,66 @@
+# TRANSCEND SDK
+
+## Overview
+Python SDK for TRANSCEND API - AI-powered route optimization, weather, traffic, tolls, fuel stations, POI, vehicles, and drivers.
+
+## Repository
+https://github.com/cargoffer/transcend-sdk
+
+## Installation
+```bash
+pip install transcend-sdk
+```
+
+## Quick Start
+```python
+from transcend_sdk import TranscendClient
+
+client = TranscendClient(api_key="YOUR_API_KEY")
+
+# Calculate route
+route = client.route.calculate(
+    origin_lat=40.4168, origin_lon=-3.7038,
+    destiny_lat=41.3874, destiny_lon=2.1686,
+)
+
+# Weather
+weather = client.weather.current(lat=40.42, lon=-3.70)
+
+# Tolls calculation
+tolls = client.tolls.calculate(
+    origin={"lat": 40.42, "lon": -3.70},
+    destination={"lat": 41.39, "lon": 2.17},
+    vehicle_category="car",
+)
+
+# Fuel stations
+stations = client.stations.nearby(lat=40.42, lon=-3.70, radius=5)
+
+# Driver compliance
+compliance = client.drivers.compliance("driver_123")
+
+client.close()
+```
+
+## Available Modules
+- route: Route planning and optimization
+- weather: Current, forecast, alerts, route weather
+- traffic: Incidents, radar, path analysis
+- tolls: Calculation, operators, highways
+- stations: Fuel stations, best prices
+- poi: Points of interest search
+- vehicles: Brands, models, types
+- drivers: Position, limits, compliance
+- pay: Pricing plans, checkout
+
+## API Base URL
+https://back.transcend.cargoffer.com/api/v1
+
+## Auth
+Bearer token via Authorization header
+
+## License
+MIT
+
+## Keywords
+transcend, route-optimization, logistics, fleet, api, sdk, python, transportation, tolls, weather, traffic
