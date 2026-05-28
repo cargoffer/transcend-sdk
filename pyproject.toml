@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "transcend-sdk"
+version = "0.1.0"
+description = "TRANSCEND API SDK for Python - AI-powered route optimization"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Cargoffer", email = "info@cargoffer.com"}
+]
+keywords = ["transcend", "route-optimization", "logistics", "fleet", "api", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "httpx>=0.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://transcend.cargoffer.com"
+Repository = "https://github.com/cargoffer/transcend"
+Issues = "https://github.com/cargoffer/transcend/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["transcend_sdk"]
